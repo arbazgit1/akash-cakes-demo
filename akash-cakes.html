@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akash Cakes 'n' Bakes – Fresh Cakes, Sweet Moments</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #F5A623;
+    --amber: #E8831A;
+    --cream: #FFF8EE;
+    --rose: #FF6B6B;
+    --pink: #FFB5C2;
+    --brown: #4A2C17;
+    --warm-brown: #7C4A2D;
+    --white: #FFFFFF;
+    --shadow: rgba(74,44,23,0.15);
+    --glass: rgba(255,255,255,0.55);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--brown);overflow-x:hidden;}
+
+  /* ─── CURSOR ─── */
+  body{cursor:none;}
+  #cursor{position:fixed;width:18px;height:18px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;mix-blend-mode:multiply;}
+  #cursor-ring{position:fixed;width:40px;height:40px;border:2px solid var(--amber);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s ease-out;}
+
+  /* ─── NAVBAR ─── */
+  nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px;transition:all .4s ease;}
+  nav.scrolled{
+  background:rgba(255,255,255,0.6);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(0,0,0,0.05);
+}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:var(--brown);text-decoration:none;letter-spacing:-0.5px;}
+  .nav-logo span{color:var(--gold);}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{text-decoration:none;color:var(--warm-brown);font-weight:600;font-size:.9rem;position:relative;transition:color .3s;}
+  .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold);border-radius:2px;transition:width .3s;}
+  .nav-links a:hover{color:var(--amber);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{background:linear-gradient(135deg,var(--gold),var(--amber));color:#fff;border:none;padding:.6rem 1.5rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;transition:all .3s;box-shadow:0 4px 15px rgba(245,166,35,.4);}
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(245,166,35,.5);}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+  .hamburger span{width:24px;height:2px;background:var(--brown);border-radius:2px;transition:all .3s;}
+
+  /* ─── HERO ─── */
+  #hero{min-height:100vh;background:linear-gradient(160deg,#FFF0D6 0%,#FFECD2 40%,#FFD9B5 100%);display:flex;align-items:center;padding:100px 5% 60px;position:relative;overflow:hidden;}
+  .hero-bg-shape{position:absolute;border-radius:50%;filter:blur(80px);opacity:.45;pointer-events:none;}
+  .hero-bg-shape:nth-child(1){width:600px;height:600px;background:#F5C842;top:-200px;right:-100px;}
+  .hero-bg-shape:nth-child(2){width:400px;height:400px;background:#FF9F5A;bottom:-100px;left:5%;}
+  .hero-bg-shape:nth-child(3){width:250px;height:250px;background:#FFB5C2;top:20%;left:40%;}
+  .hero-content{position:relative;z-index:1;max-width:560px;}
+  .hero-tag{display:inline-flex;align-items:center;gap:.5rem;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(245,166,35,.3);border-radius:50px;padding:.4rem 1.1rem;font-size:.82rem;font-weight:700;color:var(--amber);margin-bottom:1.5rem;animation:fadeUp .7s ease both;}
+  .hero-tag::before{content:'🍰';font-size:1rem;}
+  .hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:900;line-height:1.08;color:var(--brown);margin-bottom:1rem;animation:fadeUp .7s .15s ease both;}
+  .hero-h1 em{font-style:italic;color:var(--amber);}
+  .hero-sub{font-size:1.1rem;color:var(--warm-brown);line-height:1.7;margin-bottom:2.2rem;animation:fadeUp .7s .25s ease both;}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .7s .35s ease both;}
+  .btn-primary{background:linear-gradient(135deg,var(--gold),var(--amber));color:#fff;border:none;padding:.85rem 2.2rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;transition:all .3s;box-shadow:0 6px 25px rgba(245,166,35,.45);}
+  .btn-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 35px rgba(245,166,35,.55);}
+  .btn-outline{background:transparent;color:var(--brown);border:2px solid var(--warm-brown);padding:.85rem 2.2rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;transition:all .3s;}
+  .btn-outline:hover{background:var(--brown);color:#fff;transform:translateY(-3px);}
+  .hero-stats{display:flex;gap:2rem;margin-top:2.5rem;animation:fadeUp .7s .5s ease both;}
+  .hero-stat strong{display:block;font-size:1.6rem;font-weight:900;color:var(--amber);}
+  .hero-stat span{font-size:.8rem;color:var(--warm-brown);font-weight:600;}
+  .hero-img-wrap{position:absolute;right:5%;bottom:0;width:clamp(300px,42vw,620px);animation:floatImg 6s ease-in-out infinite;}
+  .hero-img-wrap img{width:100%;display:block;filter:drop-shadow(0 30px 60px rgba(74,44,23,.25));}
+  .floating-icon{position:absolute;font-size:2rem;animation:floatRand 4s ease-in-out infinite;pointer-events:none;}
+  .floating-icon:nth-child(1){top:18%;left:8%;animation-delay:0s;}
+  .floating-icon:nth-child(2){top:35%;right:48%;animation-delay:1s;}
+  .floating-icon:nth-child(3){bottom:22%;left:22%;animation-delay:2s;}
+  .floating-icon:nth-child(4){top:12%;right:45%;animation-delay:.5s;font-size:1.4rem;}
+  .floating-icon:nth-child(5){bottom:30%;right:44%;animation-delay:1.5s;font-size:1.6rem;}
+
+  /* ─── SECTION COMMON ─── */
+  section{padding:90px 5%;}
+  .section-label{text-align:center;display:flex;align-items:center;justify-content:center;gap:.6rem;font-size:.82rem;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:2px;margin-bottom:.8rem;}
+  .section-label::before,.section-label::after{content:'';flex:1;max-width:50px;height:2px;background:linear-gradient(90deg,transparent,var(--gold));}
+  .section-label::after{background:linear-gradient(90deg,var(--gold),transparent);}
+  .section-h2{text-align:center;font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;color:var(--brown);margin-bottom:.5rem;}
+  .section-sub{text-align:center;color:var(--warm-brown);font-size:1rem;max-width:520px;margin:0 auto 3.5rem;line-height:1.7;}
+
+  /* ─── TICKER ─── */
+  .ticker-wrap{background:linear-gradient(135deg,var(--amber),var(--gold));overflow:hidden;padding:14px 0;white-space:nowrap;}
+  .ticker-track{display:inline-flex;animation:ticker 22s linear infinite;}
+  .ticker-track span{margin:0 2.5rem;font-weight:700;font-size:.9rem;color:#fff;letter-spacing:.5px;}
+
+  /* ─── PRODUCTS ─── */
+  #products{background:#fff;}
+  .category-pills{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.8rem;}
+  .pill{padding:.5rem 1.4rem;border-radius:50px;font-weight:700;font-size:.85rem;cursor:pointer;transition:all .3s;border:2px solid rgba(245,166,35,.3);color:var(--warm-brown);background:transparent;}
+  .pill.active,.pill:hover{background:linear-gradient(135deg,var(--gold),var(--amber));color:#fff;border-color:transparent;box-shadow:0 4px 15px rgba(245,166,35,.35);}
+  .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.8rem;}
+  .product-card{background:var(--cream);border-radius:24px;overflow:hidden;transition:all .35s;box-shadow:0 4px 20px var(--shadow);position:relative;}
+  .product-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(74,44,23,.2);}
+  .product-card-img{height:200px;overflow:hidden;position:relative;}
+  .product-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+  .product-card:hover .product-card-img img{transform:scale(1.08);}
+  .product-badge{position:absolute;top:12px;left:12px;background:linear-gradient(135deg,var(--rose),#FF9F7A);color:#fff;font-size:.72rem;font-weight:800;padding:.3rem .75rem;border-radius:50px;}
+  .wishlist-btn{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.85);border:none;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;transition:all .3s;backdrop-filter:blur(6px);}
+  .wishlist-btn:hover{background:#fff;transform:scale(1.1);}
+  .product-card-body{padding:1.2rem 1.4rem 1.4rem;}
+  .product-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--brown);margin-bottom:.3rem;}
+  .product-desc{font-size:.8rem;color:var(--warm-brown);margin-bottom:.9rem;line-height:1.5;}
+  .product-footer{display:flex;align-items:center;justify-content:space-between;}
+  .product-price{font-size:1.15rem;font-weight:900;color:var(--amber);}
+  .product-price small{font-size:.75rem;color:#aaa;text-decoration:line-through;margin-left:.3rem;font-weight:400;}
+  .add-to-cart{background:linear-gradient(135deg,var(--gold),var(--amber));color:#fff;border:none;padding:.55rem 1.2rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.82rem;cursor:pointer;transition:all .3s;}
+  .add-to-cart:hover{transform:scale(1.05);box-shadow:0 4px 15px rgba(245,166,35,.4);}
+
+  /* ─── GALLERY ─── */
+  #gallery{background:linear-gradient(160deg,#FFF0D6,var(--cream));}
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto;gap:1.2rem;}
+  .gallery-item{overflow:hidden;border-radius:18px;cursor:pointer;position:relative;}
+  .gallery-item:first-child{grid-column:1/3;grid-row:1/3;}
+  .gallery-item:nth-child(4){grid-column:2/4;}
+  .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+  .gallery-item:hover img{transform:scale(1.07);}
+  .gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(74,44,23,.7),transparent);opacity:0;transition:opacity .35s;display:flex;align-items:flex-end;padding:1.2rem;}
+  .gallery-item:hover .gallery-overlay{opacity:1;}
+  .gallery-overlay span{color:#fff;font-weight:700;font-size:.95rem;}
+
+  /* ─── LIGHTBOX ─── */
+  #lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9000;align-items:center;justify-content:center;padding:2rem;}
+  #lightbox.open{display:flex;}
+  #lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:16px;}
+  #lightbox-close{position:absolute;top:1.5rem;right:1.5rem;background:rgba(255,255,255,.15);border:none;color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+
+  /* ─── ABOUT ─── */
+  #about{background:#fff;}
+  .about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+  .about-img-wrap{position:relative;}
+  .about-img-main{width:100%;border-radius:30px;object-fit:cover;height:480px;box-shadow:0 20px 60px var(--shadow);}
+  .about-img-badge{position:absolute;bottom:-24px;right:-24px;background:linear-gradient(135deg,var(--gold),var(--amber));color:#fff;border-radius:20px;padding:1.4rem;text-align:center;box-shadow:0 10px 30px rgba(245,166,35,.45);}
+  .about-img-badge strong{display:block;font-size:2rem;font-weight:900;line-height:1;}
+  .about-img-badge span{font-size:.8rem;font-weight:700;}
+  .about-text h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:900;color:var(--brown);margin-bottom:1.2rem;line-height:1.2;}
+  .about-text p{color:var(--warm-brown);line-height:1.8;margin-bottom:1rem;font-size:.97rem;}
+  .about-features{display:flex;flex-direction:column;gap:1rem;margin-top:2rem;}
+  .about-feature{display:flex;align-items:flex-start;gap:1rem;}
+  .about-feature-icon{width:46px;height:46px;background:linear-gradient(135deg,#FFF0D6,#FFE4B5);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;box-shadow:0 4px 12px var(--shadow);}
+  .about-feature-text strong{display:block;font-weight:800;color:var(--brown);margin-bottom:.2rem;}
+  .about-feature-text span{font-size:.83rem;color:var(--warm-brown);}
+
+  /* ─── REVIEWS ─── */
+  #reviews{background:linear-gradient(135deg,#FFF0D6,#FFE8D0);}
+  .rating-hero{text-align:center;margin-bottom:3.5rem;}
+  .rating-big{font-size:5rem;font-weight:900;font-family:'Playfair Display',serif;color:var(--amber);line-height:1;}
+  .stars-big{font-size:1.8rem;margin:.3rem 0;}
+  .rating-count{font-size:.9rem;color:var(--warm-brown);font-weight:600;}
+  .reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.8rem;}
+  .review-card{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.7);border-radius:24px;padding:1.8rem;box-shadow:0 8px 30px var(--shadow);transition:all .35s;}
+  .review-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(74,44,23,.15);}
+  .review-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;}
+  .review-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);}
+  .review-avatar-placeholder{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--amber));display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:1.2rem;border:3px solid rgba(255,255,255,.6);flex-shrink:0;}
+  .review-name{font-weight:800;color:var(--brown);}
+  .review-date{font-size:.75rem;color:var(--warm-brown);}
+  .review-stars{color:var(--gold);font-size:1rem;margin-bottom:.8rem;}
+  .review-text{color:var(--warm-brown);line-height:1.7;font-size:.9rem;font-style:italic;}
+  .review-text::before{content:'"';font-size:2.5rem;color:var(--gold);font-family:'Playfair Display',serif;line-height:.5;float:left;margin-right:.4rem;margin-top:.8rem;}
+
+  /* ─── MAP ─── */
+  #map-section{background:#fff;text-align:center;}
+  .map-embed{border-radius:24px;overflow:hidden;box-shadow:0 12px 40px var(--shadow);margin:2.5rem auto 2rem;max-width:860px;}
+  .map-embed iframe{width:100%;height:380px;border:none;display:block;}
+  .map-actions{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+
+  /* ─── CONTACT ─── */
+  #contact{background:linear-gradient(135deg,var(--brown),var(--warm-brown));color:#fff;}
+  #contact .section-label{color:var(--gold);}
+  #contact .section-label::before{background:linear-gradient(90deg,transparent,var(--gold));}
+  #contact .section-label::after{background:linear-gradient(90deg,var(--gold),transparent);}
+  #contact .section-h2{color:#fff;}
+  #contact .section-sub{color:rgba(255,255,255,.75);}
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.5rem;max-width:800px;margin:0 auto;}
+  .contact-card{background:rgba(255,255,255,.1);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:2rem 1.5rem;text-align:center;transition:all .3s;cursor:pointer;text-decoration:none;color:#fff;}
+  .contact-card:hover{background:rgba(255,255,255,.18);transform:translateY(-5px);}
+  .contact-icon{font-size:2.5rem;margin-bottom:.9rem;display:block;}
+  .contact-label{font-weight:800;font-size:1rem;margin-bottom:.3rem;}
+  .contact-value{font-size:.85rem;color:rgba(255,255,255,.7);}
+  .open-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(78,205,120,.2);border:1px solid rgba(78,205,120,.4);color:#5CDB8F;border-radius:50px;padding:.35rem 1rem;font-size:.82rem;font-weight:700;margin-top:2rem;}
+  .open-badge::before{content:'';width:8px;height:8px;background:#5CDB8F;border-radius:50%;animation:pulse 1.5s infinite;}
+
+  /* ─── CTA BANNER ─── */
+  #cta-banner{background:linear-gradient(135deg,var(--gold) 0%,var(--amber) 50%,#E07010 100%);padding:80px 5%;text-align:center;position:relative;overflow:hidden;}
+  #cta-banner::before{content:'🎂';position:absolute;font-size:12rem;top:-2rem;left:-2rem;opacity:.08;}
+  #cta-banner::after{content:'🎉';position:absolute;font-size:10rem;bottom:-2rem;right:-2rem;opacity:.08;}
+  .cta-h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:900;color:#fff;margin-bottom:.7rem;}
+  .cta-sub{color:rgba(255,255,255,.88);font-size:1.05rem;margin-bottom:2rem;}
+  .btn-white{background:#fff;color:var(--amber);border:none;padding:.9rem 2.5rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.05rem;cursor:pointer;transition:all .3s;box-shadow:0 8px 30px rgba(0,0,0,.2);}
+  .btn-white:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 16px 45px rgba(0,0,0,.3);}
+
+  /* ─── CART DRAWER ─── */
+  #cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:800;display:none;}
+  #cart-overlay.open{display:block;}
+  #cart-drawer{position:fixed;right:-420px;top:0;bottom:0;width:min(420px,100vw);background:#fff;z-index:801;transition:right .4s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(0,0,0,.15);}
+  #cart-drawer.open{right:0;}
+  .cart-header{padding:1.5rem 1.5rem 1rem;border-bottom:1px solid #f0e8e0;display:flex;align-items:center;justify-content:space-between;}
+  .cart-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--brown);}
+  .cart-close{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--brown);}
+  .cart-items{flex:1;overflow-y:auto;padding:1rem 1.5rem;}
+  .cart-empty{text-align:center;padding:3rem 1rem;color:var(--warm-brown);}
+  .cart-empty-icon{font-size:4rem;display:block;margin-bottom:1rem;}
+  .cart-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid #f0e8e0;align-items:center;}
+  .cart-item-img{width:60px;height:60px;border-radius:12px;object-fit:cover;}
+  .cart-item-img-placeholder{width:60px;height:60px;border-radius:12px;background:linear-gradient(135deg,#FFE4B5,#FFC266);display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;}
+  .cart-item-info{flex:1;}
+  .cart-item-name{font-weight:700;color:var(--brown);font-size:.95rem;}
+  .cart-item-price{color:var(--amber);font-weight:800;font-size:.9rem;}
+  .cart-item-controls{display:flex;align-items:center;gap:.5rem;margin-top:.4rem;}
+  .qty-btn{background:#f5f0ea;border:none;border-radius:50%;width:26px;height:26px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s;}
+  .qty-btn:hover{background:var(--gold);color:#fff;}
+  .qty-val{font-weight:700;min-width:20px;text-align:center;}
+  .remove-btn{background:none;border:none;color:#ccc;cursor:pointer;font-size:1rem;margin-left:.5rem;transition:color .2s;}
+  .remove-btn:hover{color:var(--rose);}
+  .cart-footer{padding:1.2rem 1.5rem;border-top:1px solid #f0e8e0;}
+  .cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;font-size:1.1rem;font-weight:900;color:var(--brown);}
+  .cart-checkout{width:100%;background:linear-gradient(135deg,var(--gold),var(--amber));color:#fff;border:none;padding:.9rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;transition:all .3s;box-shadow:0 4px 20px rgba(245,166,35,.4);}
+  .cart-checkout:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(245,166,35,.5);}
+  .cart-btn{position:fixed;bottom:24px;right:24px;background:linear-gradient(135deg,var(--gold),var(--amber));color:#fff;border:none;width:60px;height:60px;border-radius:50%;font-size:1.5rem;cursor:pointer;box-shadow:0 6px 25px rgba(245,166,35,.5);z-index:700;transition:all .3s;display:flex;align-items:center;justify-content:center;}
+  .cart-btn:hover{transform:scale(1.1);}
+  .cart-count{position:absolute;top:-5px;right:-5px;background:var(--rose);color:#fff;border-radius:50%;width:22px;height:22px;font-size:.72rem;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px solid #fff;}
+
+  /* ─── FOOTER ─── */
+  footer{background:var(--brown);color:rgba(255,255,255,.7);text-align:center;padding:2rem 5%;font-size:.85rem;}
+  footer strong{color:var(--gold);}
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.visible{opacity:1;transform:none;}
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:none;}}
+  @keyframes floatImg{0%,100%{transform:translateY(0);}50%{transform:translateY(-18px);}}
+  @keyframes floatRand{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-14px) rotate(8deg);}}
+  @keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.4);}}
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width:768px){
+    .nav-links,.nav-cta{display:none;}
+    .hamburger{display:flex;}
+    .hero-img-wrap{display:none;}
+    .hero-content{max-width:100%;}
+    .about-wrap{grid-template-columns:1fr;gap:2.5rem;}
+    .about-img-badge{right:0;bottom:-16px;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .gallery-item:first-child{grid-column:1/3;grid-row:1;}
+    .gallery-item:nth-child(4){grid-column:1/3;}
+    #hero{text-align:center;}
+    .hero-btns{justify-content:center;}
+    .hero-stats{justify-content:center;}
+  }
+  @media(max-width:480px){
+    section{padding:70px 4%;}
+    .gallery-grid{grid-template-columns:1fr;}
+    .gallery-item:first-child,.gallery-item:nth-child(4){grid-column:1;}
+  }
+
+  /* ─── TOAST ─── */
+  #toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--brown);color:#fff;padding:.8rem 1.8rem;border-radius:50px;font-weight:700;font-size:.9rem;opacity:0;transition:all .35s;z-index:9000;pointer-events:none;white-space:nowrap;}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  #loader{
+  position:fixed;
+  inset:0;
+  background:#FFF8EE;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:99999;
+}
+
+.cake-loader{
+  font-size:3rem;
+  animation:spin 1.5s infinite ease-in-out;
+}
+
+@keyframes spin{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.3) rotate(10deg);}
+}
+
+.whatsapp-float{
+  position:fixed;
+  bottom:100px;
+  left:20px;
+  background:#25D366;
+  color:#fff;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.6rem;
+  box-shadow:0 8px 25px rgba(0,0,0,0.3);
+  z-index:999;
+  transition:0.3s;
+}
+.whatsapp-float:hover{
+  transform:scale(1.1);
+}
+
+#scroll-bar{
+  position:fixed;
+  top:0;
+  left:0;
+  height:4px;
+  background:linear-gradient(90deg,#F5A623,#E8831A);
+  width:0%;
+  z-index:9999;
+}
+</style>
+</head>
+<body>
+
+  <div id="scroll-bar"></div>
+<!-- LOADER -->
+<div id="loader">
+  <div class="cake-loader">🎂</div>
+</div>
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Toast -->
+<div id="toast">🛒 Added to cart!</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Akash <span>Cakes</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="scrollToSection('cta-banner')">Order Now 🎂</button>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-shape"></div>
+  <div class="hero-bg-shape"></div>
+  <div class="hero-bg-shape"></div>
+  <span class="floating-icon">🎂</span>
+  <span class="floating-icon">✨</span>
+  <span class="floating-icon">🍰</span>
+  <span class="floating-icon">🎈</span>
+  <span class="floating-icon">🧁</span>
+  <div class="hero-content">
+    <div class="hero-tag">B.B. Nagar's Favourite Bakery</div>
+    <h1 class="hero-h1">Fresh Cakes,<br><em>Sweet Moments</em> 🎂</h1>
+    <p class="hero-sub">Custom Cakes for Every Occasion — handcrafted with love at Main Market, B.B. Nagar, Uttar Pradesh.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollToSection('products')">View Menu 🍰</button>
+      <button class="btn-outline" onclick="scrollToSection('cta-banner')">Order Now</button>
+    </div>
+    <div style="margin-top:20px; font-size:14px; color:#7C4A2D;">
+  ✔ Fresh Ingredients  
+  ✔ Same Day Delivery  
+  ✔ 100% Custom Cakes  
+</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>200+</strong><span>Happy Customers</span></div>
+      <div class="hero-stat"><strong>4.4⭐</strong><span>Google Rating</span></div>
+      <div class="hero-stat"><strong>50+</strong><span>Cake Varieties</span></div>
+    </div>
+  </div>
+  <div class="hero-img-wrap">
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700&q=85&fit=crop" alt="Beautiful cake">
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span>🎂 Birthday Cakes</span><span>💍 Wedding Cakes</span><span>🧁 Cupcakes</span><span>🍫 Chocolate Cakes</span><span>🎉 Anniversary Cakes</span><span>🌸 Floral Cakes</span><span>🍰 Pastries & Sweets</span><span>✨ Custom Designs</span>
+    <span>🎂 Birthday Cakes</span><span>💍 Wedding Cakes</span><span>🧁 Cupcakes</span><span>🍫 Chocolate Cakes</span><span>🎉 Anniversary Cakes</span><span>🌸 Floral Cakes</span><span>🍰 Pastries & Sweets</span><span>✨ Custom Designs</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-label">Our Menu</div>
+  <h2 class="section-h2">Freshly Baked Delights</h2>
+  <p class="section-sub">Every cake is made fresh to order with premium ingredients and loads of love.</p>
+  <div class="category-pills">
+    <button class="pill active" onclick="filterProducts('all',this)">All</button>
+    <button class="pill" onclick="filterProducts('birthday',this)">🎂 Birthday</button>
+    <button class="pill" onclick="filterProducts('wedding',this)">💍 Wedding</button>
+    <button class="pill" onclick="filterProducts('pastry',this)">🍰 Pastries</button>
+    <button class="pill" onclick="filterProducts('sweet',this)">🍬 Sweets</button>
+  </div>
+  <div class="products-grid" id="products-grid">
+    <!-- Cards injected by JS -->
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-label reveal">Our Creations</div>
+  <h2 class="section-h2 reveal">Special Cake Gallery</h2>
+  <p class="section-sub reveal">Each creation is a piece of edible art — made to your vision, delivered with joy.</p>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1517244683847-7456b63c5969?w=900&q=85&fit=crop')">
+      <img src="https://images.unsplash.com/photo-1517244683847-7456b63c5969?w=900&q=85&fit=crop" alt="Wedding Cake" loading="lazy">
+      <div class="gallery-overlay"><span>Elegant Wedding Cake</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?w=600&q=85&fit=crop')">
+      <img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?w=600&q=85&fit=crop" alt="Birthday Cake" loading="lazy">
+      <div class="gallery-overlay"><span>Birthday Surprise</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&q=85&fit=crop')">
+      <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&q=85&fit=crop" alt="Chocolate Cake" loading="lazy">
+      <div class="gallery-overlay"><span>Chocolate Dream</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=85&fit=crop')">
+      <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=85&fit=crop" alt="Floral Cake" loading="lazy">
+      <div class="gallery-overlay"><span>Floral Artistry</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?w=700&q=85&fit=crop')">
+      <img src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?w=700&q=85&fit=crop" alt="Anniversary" loading="lazy">
+      <div class="gallery-overlay"><span>Anniversary Special</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="Cake Preview">
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-img-wrap reveal">
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1517433367423-c7e5b0f35086?w=700&q=85&fit=crop" alt="Bakery">
+      <div class="about-img-badge">
+        <strong>10+</strong>
+        <span>Years of<br>Sweetness</span>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-label" style="justify-content:flex-start;text-align:left;">Our Story</div>
+      <h2>Serving Fresh Happiness in B.B. Nagar</h2>
+      <p>At <strong>Akash Cakes 'n' Bakes</strong>, we believe every celebration deserves the perfect cake. Nestled in the heart of Main Market, B.B. Nagar, we've been crafting unforgettable sweet memories for over a decade.</p>
+      <p>From classic birthday cakes to elaborate wedding towers, every creation is baked fresh with finest ingredients, no shortcuts, no compromise — just pure, joyful baking.</p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="about-feature-icon">🌿</div>
+          <div class="about-feature-text"><strong>100% Fresh Ingredients</strong><span>Daily sourced, premium quality, no preservatives.</span></div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">🎨</div>
+          <div class="about-feature-text"><strong>Custom Designs</strong><span>Your vision, our craft. Any theme, any occasion.</span></div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">🚀</div>
+          <div class="about-feature-text"><strong>Same-Day Delivery</strong><span>Quick delivery across B.B. Nagar and nearby areas.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-label reveal">Testimonials</div>
+  <h2 class="section-h2 reveal">What Our Customers Say</h2>
+  <div class="rating-hero reveal">
+    <div class="rating-big">4.4</div>
+    <div class="stars-big">⭐⭐⭐⭐½</div>
+    <div class="rating-count">Based on 200+ Google Reviews</div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-header">
+        <div class="review-avatar-placeholder">P</div>
+        <div><div class="review-name">Priya Sharma</div><div class="review-date">March 2025</div></div>
+      </div>
+      <div class="review-stars">⭐⭐⭐⭐⭐</div>
+      <p class="review-text">Ordered a custom birthday cake for my daughter and it was absolutely stunning! The taste was incredible and the design matched exactly what I wanted. Everyone at the party was asking where we got it from!</p>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-header">
+        <div class="review-avatar-placeholder">R</div>
+        <div><div class="review-name">Rohit Verma</div><div class="review-date">January 2025</div></div>
+      </div>
+      <div class="review-stars">⭐⭐⭐⭐⭐</div>
+      <p class="review-text">Best bakery in B.B. Nagar, hands down! Got our wedding cake from here and it was a showstopper. The team was so cooperative and delivered exactly on time. Highly recommended!</p>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-header">
+        <div class="review-avatar-placeholder">A</div>
+        <div><div class="review-name">Anjali Gupta</div><div class="review-date">February 2025</div></div>
+      </div>
+      <div class="review-stars">⭐⭐⭐⭐</div>
+      <p class="review-text">Amazing pastries and sweets! The chocolate truffle cake is to die for. Prices are very reasonable for the quality you get. Will definitely be ordering again for our next event.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="map-section">
+  <div class="section-label reveal">Find Us</div>
+  <h2 class="section-h2 reveal">Visit Our Bakery</h2>
+  <p class="section-sub reveal">Main Market, Akash Sweets, B.B. Nagar, Uttar Pradesh – 203402</p>
+  <div class="map-embed reveal">
+    <iframe
+      src="https://maps.google.com/maps?q=Bulandshahr,+Uttar+Pradesh+203402,+India&output=embed"
+      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+  <div class="map-actions reveal">
+    <a href="https://maps.google.com/maps?q=Main+Market+B.B.+Nagar+Bulandshahr+UP+203402" target="_blank" class="btn-primary" style="text-decoration:none;display:inline-block;">📍 Get Directions</a>
+    <a href="https://maps.google.com/maps?q=Main+Market+B.B.+Nagar+Bulandshahr+UP+203402" target="_blank" class="btn-outline" style="text-decoration:none;display:inline-block;padding:.85rem 2.2rem;border-radius:50px;font-weight:800;font-size:1rem;border:2px solid var(--warm-brown);color:var(--brown);">🗺️ View on Google Maps</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label reveal">Get In Touch</div>
+  <h2 class="section-h2 reveal" style="color:#fff;">Contact & Hours</h2>
+  <p class="section-sub reveal">We're here to make your celebration sweeter. Reach out anytime!</p>
+  <div class="contact-grid reveal">
+    <a class="contact-card" href="tel:+919876543210">
+      <span class="contact-icon">📞</span>
+      <div class="contact-label">Call Us</div>
+      <div class="contact-value">+91 98765 43210</div>
+    </a>
+    <a class="contact-card" href="https://wa.me/919876543210?text=Hi!%20I%20want%20to%20order%20a%20cake" target="_blank">
+      <span class="contact-icon">💬</span>
+      <div class="contact-label">WhatsApp Order</div>
+      <div class="contact-value">Chat & Order Now</div>
+    </a>
+    <div class="contact-card">
+      <span class="contact-icon">🕐</span>
+      <div class="contact-label">Opening Hours</div>
+      <div class="contact-value">8 AM – 9 PM, Every Day</div>
+    </div>
+    <div class="contact-card">
+      <span class="contact-icon">📍</span>
+      <div class="contact-label">Our Location</div>
+      <div class="contact-value">Main Market, B.B. Nagar, UP 203402</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2rem;">
+    <span class="open-badge">● Open Now · Closes 9 PM</span>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section id="cta-banner">
+  <h2 class="cta-h2 reveal">Order Your Dream Cake Today 🎉</h2>
+  <p class="cta-sub reveal">Custom designs · Fresh ingredients · Delivered with love</p>
+  <div class="reveal" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+    <a href="https://wa.me/919876543210?text=Hi!%20I%20want%20to%20order%20a%20custom%20cake" target="_blank">
+      <button class="btn-white">💬 Order on WhatsApp</button>
+    </a>
+    <a href="tel:+919876543210">
+      <button class="btn-white" style="background:rgba(255,255,255,.2);color:#fff;border:2px solid rgba(255,255,255,.6);">📞 Call to Order</button>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Made with ❤️ by <strong>Akash Cakes 'n' Bakes</strong> · Main Market, B.B. Nagar, UP 203402 · © 2025 All Rights Reserved</p>
+</footer>
+
+<!-- Cart Button -->
+<button class="cart-btn" onclick="toggleCart()">
+  🛒
+  <span class="cart-count" id="cart-count">0</span>
+</button>
+
+<!-- Cart Overlay -->
+<div id="cart-overlay" onclick="toggleCart()"></div>
+
+<!-- Cart Drawer -->
+<div id="cart-drawer">
+  <div class="cart-header">
+    <span class="cart-title">Your Order 🛒</span>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty">
+      <span class="cart-empty-icon">🎂</span>
+      <p>No cakes in cart yet!<br>Add something delicious.</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cart-total">₹0</span></div>
+    <button class="cart-checkout" onclick="checkout()">Place Order via WhatsApp 🎉</button>
+  </div>
+</div>
+<a href="https://wa.me/919876543210" target="_blank" class="whatsapp-float">
+  💬
+</a>
+<script>
+
+  
+// ── CURSOR ──
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+(function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='28px';cursor.style.height='28px';cursor.style.background='var(--amber)';});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='18px';cursor.style.height='18px';cursor.style.background='var(--gold)';});
+});
+
+// ── NAVBAR ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40);
+});
+
+// ── SCROLL TO ──
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+// ── PRODUCTS DATA ──
+const products=[
+  {id:1,name:'Classic Chocolate Birthday',desc:'Rich chocolate layers with creamy ganache frosting.',price:350,oldPrice:450,badge:'Bestseller',cat:'birthday',img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80&fit=crop'},
+  {id:2,name:'Vanilla Dream Cake',desc:'Soft vanilla sponge with fresh cream & strawberries.',price:280,oldPrice:350,badge:'Popular',cat:'birthday',img:'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=400&q=80&fit=crop'},
+  {id:3,name:'Royal Wedding Tier',desc:'Elegant 3-tier fondant cake for your special day.',price:2500,oldPrice:3000,badge:'Premium',cat:'wedding',img:'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=400&q=80&fit=crop'},
+  {id:4,name:'Floral Wedding Cake',desc:'Hand-piped roses & peony decor on ivory fondant.',price:1800,oldPrice:2200,badge:'New',cat:'wedding',img:'https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=400&q=80&fit=crop'},
+  {id:5,name:'Almond Croissant',desc:'Flaky butter croissant filled with almond cream.',price:60,oldPrice:80,badge:'Fresh',cat:'pastry',img:'https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400&q=80&fit=crop'},
+  {id:6,name:'Chocolate Éclair',desc:'Crispy choux filled with vanilla cream & chocolate glaze.',price:70,oldPrice:90,badge:'',cat:'pastry',img:'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=400&q=80&fit=crop'},
+  {id:7,name:'Gulab Jamun Box',desc:'Soft milk-solid dumplings soaked in rose syrup. 12 pcs.',price:200,oldPrice:250,badge:'Festive',cat:'sweet',img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80&fit=crop'},
+  {id:8,name:'Kaju Katli',desc:'Premium cashew fudge with silver varak. 250g box.',price:320,oldPrice:400,badge:'Gift',cat:'sweet',img:'https://images.unsplash.com/photo-1567337710282-00832b415979?w=400&q=80&fit=crop'},
+];
+
+let cart=[];
+let currentFilter='all';
+
+function renderProducts(filter){
+  const grid=document.getElementById('products-grid');
+  const filtered=filter==='all'?products:products.filter(p=>p.cat===filter);
+  grid.innerHTML=filtered.map(p=>`
+    <div class="product-card reveal" data-cat="${p.cat}">
+      <div class="product-card-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        ${p.badge?`<span class="product-badge">${p.badge}</span>`:''}
+        <button class="wishlist-btn" onclick="event.stopPropagation();this.textContent=this.textContent==='🤍'?'❤️':'🤍'">🤍</button>
+      </div>
+      <div class="product-card-body">
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price">₹${p.price}<small>₹${p.oldPrice}</small></div>
+<button class="add-to-cart" onclick="addToCart(${p.id})">Add 🛒</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  // re-observe
+  grid.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+}
+
+function filterProducts(cat,btn){
+  currentFilter=cat;
+  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+// ── CART ──
+function addToCart(id){
+  const p=products.find(x=>x.id===id);
+  const ex=cart.find(x=>x.id===id);
+  if(ex)ex.qty++;
+  else cart.push({...p,qty:1});
+  updateCartUI();
+  showToast();
+}
+
+function updateCartUI(){
+  const count=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cart-count').textContent=count;
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('cart-total').textContent='₹'+total;
+  const el=document.getElementById('cart-items');
+  if(cart.length===0){
+    el.innerHTML='<div class="cart-empty"><span class="cart-empty-icon">🎂</span><p>No cakes yet!<br>Add something delicious.</p></div>';
+    return;
+  }
+  el.innerHTML=cart.map(i=>`
+    <div class="cart-item">
+      <div class="cart-item-img-placeholder">🎂</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${i.name}</div>
+        <div class="cart-item-price">₹${i.price} each</div>
+        <div class="cart-item-controls">
+          <button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button>
+          <span class="qty-val">${i.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i.id},1)">+</button>
+          <button class="remove-btn" onclick="removeItem(${i.id})">🗑</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function changeQty(id,d){
+  const i=cart.find(x=>x.id===id);
+  if(!i)return;
+  i.qty+=d;
+  if(i.qty<=0)cart=cart.filter(x=>x.id!==id);
+  updateCartUI();
+}
+
+function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCartUI();}
+
+function toggleCart(){
+  document.getElementById('cart-drawer').classList.toggle('open');
+  document.getElementById('cart-overlay').classList.toggle('open');
+}
+
+function checkout(){
+  if(cart.length===0){alert('Please add items first!');return;}
+  const lines=cart.map(i=>`• ${i.name} x${i.qty} = ₹${i.price*i.qty}`).join('%0A');
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const msg=`Hi! I'd like to order from Akash Cakes 'n' Bakes:%0A%0A${lines}%0A%0ATotal: ₹${total}`;
+  window.open(`https://wa.me/919876543210?text=${msg}`,'_blank');
+}
+
+function showToast(){
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+// ── LIGHTBOX ──
+function openLightbox(src){
+  document.getElementById('lightbox-img').src=src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)closeLightbox();});
+
+// ── SCROLL REVEAL ──
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:.12});
+
+function observeAll(){document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));}
+
+// ── INIT ──
+renderProducts('all');
+observeAll();
+
+// ── HAMBURGER ──
+function toggleMenu(){
+  const links=document.querySelector('.nav-links');
+  const cta=document.querySelector('nav .nav-cta');
+  if(links){links.style.display=links.style.display==='flex'?'none':'flex';}
+}
+
+window.addEventListener('load',()=>{
+  document.getElementById('loader').style.display='none';
+});
+
+function quickOrder(name, price){
+  const msg=`Hi! I want to order ${name} (₹${price})`;
+  window.open(`https://wa.me/919876543210?text=${encodeURIComponent(msg)}`);
+}
+
+window.addEventListener('scroll',()=>{
+  let scrollTop=document.documentElement.scrollTop;
+  let height=document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  let progress=(scrollTop/height)*100;
+  document.getElementById('scroll-bar').style.width=progress+'%';
+});
+</script>
+</body>
+</html>
